@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok connected — SANA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .box { max-width: 640px; margin: 48px auto; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; text-align: center; }
+  .box h1 { font-size: 26px; margin-bottom: 10px; }
+  .code { word-break: break-all; background: var(--bg); border: 2px dashed var(--line); border-radius: 14px; padding: 16px; margin: 20px 0; font-family: monospace; font-size: 15px; }
+  .box button { background: var(--yellow); color: var(--deep); border: 0; font: 700 17px 'Rubik', sans-serif; padding: 14px 28px; border-radius: 999px; cursor: pointer; }
+  .muted { color: var(--muted); font-size: 15px; margin-top: 14px; }
+  .err { color: #C0263A; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="./"><img class="icon" src="icon.png" alt="SANA"><img class="word" src="wordmark.png" alt="SANA"></a>
+  </div>
+</header>
+<main class="box" id="box">
+  <h1>TikTok</h1>
+  <p class="muted">Loading…</p>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const box = document.getElementById('box');
+  const code = p.get('code');
+  if (code) {
+    box.innerHTML = `
+      <h1>✅ TikTok подключается</h1>
+      <p>Нажмите кнопку, затем запустите «Подключить TikTok.bat» ещё раз.<br>
+      <span class="muted">Copy the code and return to the SANA agent.</span></p>
+      <div class="code" id="code"></div>
+      <button id="copy">Копировать код / Copy code</button>
+      <p class="muted" id="done"></p>`;
+    document.getElementById('code').textContent = code;
+    document.getElementById('copy').onclick = async () => {
+      await navigator.clipboard.writeText(code);
+      document.getElementById('done').textContent = 'Скопировано ✓ Copied';
+    };
+  } else {
+    box.innerHTML = `<h1 class="err">TikTok не подключён</h1><p class="muted"></p>`;
+    box.querySelector('p').textContent = p.get('error_description') || p.get('error') || 'No authorization code.';
+  }
+</script>
+</body>
+</html>
